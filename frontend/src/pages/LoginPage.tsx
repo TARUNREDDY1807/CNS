@@ -18,15 +18,23 @@ export const LoginPage: React.FC = () => {
     setLoading(true);
 
     try {
-      const formData = new FormData();
-      formData.append('username', username);
-      formData.append('password', password);
-
-      const res = await api.post('/auth/login', formData);
+      // Send as JSON payload supported by the updated backend auth endpoint
+      const res = await api.post('/auth/login', {
+        username: username.trim(),
+        password: password.trim()
+      });
       login(res.data.access_token, res.data.user);
       navigate('/');
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Authentication failed. Please verify credentials.');
+      if (!err.response) {
+        setError('Cannot connect to CipherShield backend API. Ensure the backend is running on http://127.0.0.1:8000');
+      } else if (typeof err.response?.data?.detail === 'string') {
+        setError(err.response.data.detail);
+      } else if (Array.isArray(err.response?.data?.detail)) {
+        setError(err.response.data.detail.map((d: any) => d.msg).join(', '));
+      } else {
+        setError('Authentication failed. Please verify credentials (Default: admin / Admin@12345).');
+      }
     } finally {
       setLoading(false);
     }
@@ -111,26 +119,32 @@ export const LoginPage: React.FC = () => {
 
           {/* Quick Demo Credentials */}
           <div className="mt-8 pt-6 border-t border-slate-800 text-center">
-            <p className="text-[11px] text-slate-500 mb-2 font-mono">DEMO ROLES & CREDENTIALS</p>
+            <p className="text-[11px] text-slate-500 mb-2 font-mono">SELECT DEMO CREDENTIALS</p>
             <div className="grid grid-cols-3 gap-2 text-[10px] font-mono">
               <button
                 type="button"
-                onClick={() => { setUsername('admin'); setPassword('Admin@12345'); }}
-                className="p-1.5 bg-slate-900 border border-slate-800 rounded hover:border-blue-500 text-slate-400 hover:text-white"
+                onClick={() => { setUsername('admin'); setPassword('Admin@12345'); setError(null); }}
+                className={`p-1.5 rounded border transition-colors ${
+                  username === 'admin' ? 'bg-blue-600/20 border-blue-500 text-blue-400 font-bold' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                }`}
               >
                 ADMIN
               </button>
               <button
                 type="button"
-                onClick={() => { setUsername('analyst'); setPassword('Analyst@12345'); }}
-                className="p-1.5 bg-slate-900 border border-slate-800 rounded hover:border-cyan-500 text-slate-400 hover:text-white"
+                onClick={() => { setUsername('analyst'); setPassword('Analyst@12345'); setError(null); }}
+                className={`p-1.5 rounded border transition-colors ${
+                  username === 'analyst' ? 'bg-cyan-600/20 border-cyan-500 text-cyan-400 font-bold' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                }`}
               >
                 ANALYST
               </button>
               <button
                 type="button"
-                onClick={() => { setUsername('viewer'); setPassword('Viewer@12345'); }}
-                className="p-1.5 bg-slate-900 border border-slate-800 rounded hover:border-purple-500 text-slate-400 hover:text-white"
+                onClick={() => { setUsername('viewer'); setPassword('Viewer@12345'); setError(null); }}
+                className={`p-1.5 rounded border transition-colors ${
+                  username === 'viewer' ? 'bg-purple-600/20 border-purple-500 text-purple-400 font-bold' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                }`}
               >
                 VIEWER
               </button>

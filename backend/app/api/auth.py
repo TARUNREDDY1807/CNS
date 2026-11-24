@@ -1,6 +1,6 @@
 from datetime import timedelta
-from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordRequestForm
+from typing import Optional
+from fastapi import APIRouter, Depends, HTTPException, status, Request
 from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.database.session import get_db
@@ -12,18 +12,49 @@ from app.audit.audit_service import audit_service
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 @router.post("/login", response_model=Token)
-def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    """Authenticates user credentials and issues a JWT token."""
-    user = db.query(User).filter(User.username == form_data.username).first()
-    if not user or not verify_password(form_data.password, user.hashed_password):
+async def login(request: Request, db: Session = Depends(get_db)):
+    """
+    Authenticates user credentials and issues a JWT token.
+    Supports JSON payloads, URL-encoded form data, and multipart/form-data for universal compatibility.
+    """
+    content_type = request.headers.get("content-type", "")
+    username: Optional[str] = None
+    password: Optional[str] = None
+
+    # Handle JSON
+    if "application/json" in content_type:
+        try:
+            body = await request.json()
+            username = body.get("username")
+            password = body.get("password")
+        except Exception:
+            pass
+
+    # Handle Form / URL-encoded / Multipart
+    if not username or not password:
+        try:
+            form = await request.form()
+            username = form.get("username")
+            password = form.get("password")
+        except Exception:
+            pass
+
+    if not username or not password:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Username and password are required."
+        )
+
+    user = db.query(User).filter(User.username == username).first()
+    if not user or not verify_password(password, user.hashed_password):
         audit_service.log_event(
             db=db,
             action="LOGIN_FAILED",
-            details=f"Failed login attempt for username: {form_data.username}"
+            details=f"Failed login attempt for username: {username}"
         )
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect username or password",
+            detail="Incorrect username or password. Default credentials: admin / Admin@12345",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
