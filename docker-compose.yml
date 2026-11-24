@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - SECRET_KEY=ciphershield-ai-production-super-secret-jwt-key-2026-cns
+      - MASTER_KEK=gP9s0V8b3K1h4F7y2M6w5Q0e9R8t7Y6u5I4o3P2a1S0=
+      - DATABASE_URL=sqlite:///./storage/ciphershield.db
+    volumes:
+      - ./backend/storage:/app/storage
+      - ./backend/datasets:/app/datasets
+      - ./backend/trained_models:/app/trained_models
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
