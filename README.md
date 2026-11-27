@@ -1,5 +1,8 @@
 # CipherShield AI – AI-Driven Cyber Threat Detection Using Random Forest and Isolation Forest with AES-256-GCM Adaptive Encryption
 
+**Student / Author ID:** `TARUNREDDY-192424213`
+
+
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-green.svg)](https://fastapi.tiangolo.com/)
 [![React 18](https://img.shields.io/badge/React-18.2+-61DAFB.svg)](https://react.dev/)
