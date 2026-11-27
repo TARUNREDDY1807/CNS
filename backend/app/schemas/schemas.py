@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Optional, List, Dict, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from app.models.all_models import UserRole, RiskCategory, InvestigationStatus
 
 # Authentication Schemas
@@ -24,8 +24,7 @@ class UserResponse(BaseModel):
     is_active: bool
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class Token(BaseModel):
     access_token: str
@@ -62,8 +61,7 @@ class ThreatDetectionResponse(BaseModel):
     is_threat: bool
     detected_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class AnomalyDetectionResponse(BaseModel):
     id: int
@@ -75,8 +73,7 @@ class AnomalyDetectionResponse(BaseModel):
     normalized_anomaly_score: float
     detected_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class RiskAssessmentResponse(BaseModel):
     id: int
@@ -86,8 +83,7 @@ class RiskAssessmentResponse(BaseModel):
     contributing_factors: Optional[str] = None
     assessed_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class NetworkEventResponse(BaseModel):
     id: int
@@ -108,8 +104,7 @@ class NetworkEventResponse(BaseModel):
     anomaly_detection: Optional[AnomalyDetectionResponse] = None
     risk_assessment: Optional[RiskAssessmentResponse] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 # Live Capture Schemas
 class CaptureStartRequest(BaseModel):
@@ -139,8 +134,7 @@ class CapturedPacketResponse(BaseModel):
     tcp_flags: str
     info: str
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 # Encryption Schemas
 class EncryptedFileResponse(BaseModel):
@@ -155,8 +149,7 @@ class EncryptedFileResponse(BaseModel):
     algorithm: Optional[str] = "AES-256-GCM"
     ciphertext_hash_sha256: Optional[str] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class DecryptRequest(BaseModel):
     file_id: str
@@ -187,8 +180,7 @@ class InvestigationResponse(BaseModel):
     updated_at: datetime
     event: Optional[NetworkEventResponse] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 # Audit Schemas
 class AuditLogResponse(BaseModel):
@@ -203,8 +195,7 @@ class AuditLogResponse(BaseModel):
     prev_hash: str
     current_hash: str
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class AuditVerificationResponse(BaseModel):
     is_valid: bool
@@ -223,8 +214,7 @@ class SecurityPolicyResponse(BaseModel):
     generate_critical_alert: bool
     description: str
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class SecurityPolicyUpdate(BaseModel):
     require_admin_approval: Optional[bool] = None

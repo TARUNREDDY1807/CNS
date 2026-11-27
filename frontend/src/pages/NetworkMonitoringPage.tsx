@@ -32,24 +32,24 @@ export const NetworkMonitoringPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-slate-900 border border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
         <div>
-          <h1 className="text-lg font-bold text-white flex items-center space-x-2">
-            <Activity className="w-5 h-5 text-blue-400" />
+          <h1 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
+            <Activity className="w-5 h-5 text-blue-600" />
             <span>Network Traffic Monitoring</span>
           </h1>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-500 mt-0.5">
             Real-time inspection of 5-tuple network flows with ML threat classification
           </p>
         </div>
 
         <div className="flex items-center space-x-3">
-          <div className="flex items-center space-x-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-mono">
-            <Filter className="w-3.5 h-3.5 text-slate-400" />
+          <div className="flex items-center space-x-2 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono">
+            <Filter className="w-3.5 h-3.5 text-slate-500" />
             <select
               value={sourceFilter}
               onChange={(e) => setSourceFilter(e.target.value)}
-              className="bg-transparent text-slate-200 outline-none cursor-pointer"
+              className="bg-transparent text-slate-800 outline-none cursor-pointer"
             >
               <option value="ALL">All Sources</option>
               <option value="REFERENCE_DATASET">Reference Benchmark</option>
@@ -59,17 +59,17 @@ export const NetworkMonitoringPage: React.FC = () => {
 
           <button
             onClick={fetchEvents}
-            className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition-colors"
+            className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border border-slate-200 transition-colors"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-4 h-4 text-slate-600 ${loading ? 'animate-spin' : ''}`} />
           </button>
         </div>
       </div>
 
       {/* Events Table */}
-      <div className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden">
-        <div className="p-4 border-b border-slate-800 flex justify-between items-center">
-          <span className="text-xs font-mono text-slate-400">
+      <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div className="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50/50">
+          <span className="text-xs font-mono text-slate-600 font-semibold">
             SHOWING {events.length} NETWORK FLOW RECORDS
           </span>
         </div>
@@ -77,7 +77,7 @@ export const NetworkMonitoringPage: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-950/40 text-slate-400 uppercase text-[10px]">
+              <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 uppercase text-[10px]">
                 <th className="py-3 px-4">Event ID</th>
                 <th className="py-3 px-4">Timestamp</th>
                 <th className="py-3 px-4">Source IP : Port</th>
@@ -90,7 +90,7 @@ export const NetworkMonitoringPage: React.FC = () => {
                 <th className="py-3 px-4 text-center">Inspect</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/50">
+            <tbody className="divide-y divide-slate-100">
               {events.map((evt) => {
                 const isThreat = evt.threat_detection?.is_threat;
                 const isAnomaly = evt.anomaly_detection?.is_anomaly;
@@ -98,29 +98,29 @@ export const NetworkMonitoringPage: React.FC = () => {
                 const riskCat = evt.risk_assessment?.risk_category ?? 'LOW';
 
                 return (
-                  <tr key={evt.event_id} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="py-3 px-4 text-blue-400 font-semibold">{evt.event_id}</td>
-                    <td className="py-3 px-4 text-slate-400">
+                  <tr key={evt.event_id} className="hover:bg-slate-50 transition-colors">
+                    <td className="py-3 px-4 text-blue-600 font-semibold">{evt.event_id}</td>
+                    <td className="py-3 px-4 text-slate-500">
                       {new Date(evt.timestamp).toLocaleTimeString()}
                     </td>
-                    <td className="py-3 px-4 text-slate-300">
+                    <td className="py-3 px-4 text-slate-700">
                       {evt.source_ip}:{evt.source_port}
                     </td>
-                    <td className="py-3 px-4 text-slate-300">
+                    <td className="py-3 px-4 text-slate-700">
                       {evt.destination_ip}:{evt.destination_port}
                     </td>
                     <td className="py-3 px-4">
-                      <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold text-[10px]">
+                      <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[10px] border border-slate-200">
                         {evt.protocol}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-slate-400">
+                    <td className="py-3 px-4 text-slate-500">
                       {evt.packet_count} pkts / {evt.bytes_transferred} B
                     </td>
                     <td className="py-3 px-4">
                       <span
                         className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
-                          isThreat ? 'bg-red-500/10 text-red-400 border border-red-500/30' : 'bg-emerald-500/10 text-emerald-400'
+                          isThreat ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                         }`}
                       >
                         {evt.threat_detection?.prediction || 'Normal'}
@@ -129,7 +129,7 @@ export const NetworkMonitoringPage: React.FC = () => {
                     <td className="py-3 px-4">
                       <span
                         className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
-                          isAnomaly ? 'bg-purple-500/10 text-purple-400 border border-purple-500/30' : 'bg-slate-800 text-slate-400'
+                          isAnomaly ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-slate-100 text-slate-600'
                         }`}
                       >
                         {isAnomaly ? 'Anomaly' : 'Nominal'}
@@ -138,9 +138,9 @@ export const NetworkMonitoringPage: React.FC = () => {
                     <td className="py-3 px-4 text-right">
                       <span
                         className={`font-bold ${
-                          riskCat === 'CRITICAL' ? 'text-red-400' :
-                          riskCat === 'HIGH' ? 'text-orange-400' :
-                          riskCat === 'MODERATE' ? 'text-amber-400' : 'text-emerald-400'
+                          riskCat === 'CRITICAL' ? 'text-red-600' :
+                          riskCat === 'HIGH' ? 'text-orange-600' :
+                          riskCat === 'MODERATE' ? 'text-amber-600' : 'text-emerald-600'
                         }`}
                       >
                         {riskScore.toFixed(1)}
@@ -149,7 +149,7 @@ export const NetworkMonitoringPage: React.FC = () => {
                     <td className="py-3 px-4 text-center">
                       <button
                         onClick={() => setSelectedEvent(evt)}
-                        className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-400 transition-colors"
+                        className="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-blue-600 transition-colors"
                       >
                         <Eye className="w-4 h-4" />
                       </button>
@@ -162,43 +162,43 @@ export const NetworkMonitoringPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Modal / Inspector Drawer */}
+      {/* Modal Inspector */}
       {selectedEvent && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-lg w-full space-y-4 font-mono text-xs">
-            <div className="flex justify-between items-center border-b border-slate-800 pb-3">
-              <h3 className="font-bold text-white text-sm">Flow Telemetry Detail</h3>
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 max-w-lg w-full space-y-4 font-mono text-xs shadow-2xl">
+            <div className="flex justify-between items-center border-b border-slate-200 pb-3">
+              <h3 className="font-bold text-slate-900 text-sm">Flow Telemetry Detail</h3>
               <button
                 onClick={() => setSelectedEvent(null)}
-                className="text-slate-400 hover:text-white"
+                className="text-slate-400 hover:text-slate-700 text-base"
               >
                 ✕
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-3 text-slate-300">
-              <div><span className="text-slate-500">Event ID:</span> {selectedEvent.event_id}</div>
-              <div><span className="text-slate-500">Source Type:</span> {selectedEvent.source_type}</div>
-              <div><span className="text-slate-500">Source:</span> {selectedEvent.source_ip}:{selectedEvent.source_port}</div>
-              <div><span className="text-slate-500">Destination:</span> {selectedEvent.destination_ip}:{selectedEvent.destination_port}</div>
-              <div><span className="text-slate-500">Protocol:</span> {selectedEvent.protocol}</div>
-              <div><span className="text-slate-500">TCP Flags:</span> {selectedEvent.tcp_flags || 'None'}</div>
-              <div><span className="text-slate-500">Duration:</span> {selectedEvent.flow_duration} ms</div>
-              <div><span className="text-slate-500">Packets:</span> {selectedEvent.packet_count}</div>
-              <div><span className="text-slate-500">Bytes:</span> {selectedEvent.bytes_transferred}</div>
-              <div><span className="text-slate-500">Mean Len:</span> {selectedEvent.packet_length} B</div>
+            <div className="grid grid-cols-2 gap-3 text-slate-700">
+              <div><span className="text-slate-400">Event ID:</span> {selectedEvent.event_id}</div>
+              <div><span className="text-slate-400">Source Type:</span> {selectedEvent.source_type}</div>
+              <div><span className="text-slate-400">Source:</span> {selectedEvent.source_ip}:{selectedEvent.source_port}</div>
+              <div><span className="text-slate-400">Destination:</span> {selectedEvent.destination_ip}:{selectedEvent.destination_port}</div>
+              <div><span className="text-slate-400">Protocol:</span> {selectedEvent.protocol}</div>
+              <div><span className="text-slate-400">TCP Flags:</span> {selectedEvent.tcp_flags || 'None'}</div>
+              <div><span className="text-slate-400">Duration:</span> {selectedEvent.flow_duration} ms</div>
+              <div><span className="text-slate-400">Packets:</span> {selectedEvent.packet_count}</div>
+              <div><span className="text-slate-400">Bytes:</span> {selectedEvent.bytes_transferred}</div>
+              <div><span className="text-slate-400">Mean Len:</span> {selectedEvent.packet_length} B</div>
             </div>
 
-            <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1.5">
-              <div className="text-cyan-400 font-bold">Random Forest Threat: {selectedEvent.threat_detection?.prediction}</div>
-              <div className="text-slate-400">Confidence: {(selectedEvent.threat_detection?.confidence ?? 0 * 100).toFixed(1)}%</div>
-              <div className="text-purple-400 font-bold">Isolation Forest Anomaly: {selectedEvent.anomaly_detection?.is_anomaly ? 'YES' : 'NO'}</div>
-              <div className="text-slate-400">Normalized Anomaly Score: {selectedEvent.anomaly_detection?.normalized_anomaly_score.toFixed(3)}</div>
-              <div className="text-red-400 font-bold">Risk Assessment: {selectedEvent.risk_assessment?.risk_score.toFixed(1)} ({selectedEvent.risk_assessment?.risk_category})</div>
+            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1.5">
+              <div className="text-blue-700 font-bold">Random Forest Threat: {selectedEvent.threat_detection?.prediction}</div>
+              <div className="text-slate-600">Confidence: {(selectedEvent.threat_detection?.confidence ?? 0 * 100).toFixed(1)}%</div>
+              <div className="text-purple-700 font-bold">Isolation Forest Anomaly: {selectedEvent.anomaly_detection?.is_anomaly ? 'YES' : 'NO'}</div>
+              <div className="text-slate-600">Normalized Anomaly Score: {selectedEvent.anomaly_detection?.normalized_anomaly_score.toFixed(3)}</div>
+              <div className="text-red-600 font-bold">Risk Assessment: {selectedEvent.risk_assessment?.risk_score.toFixed(1)} ({selectedEvent.risk_assessment?.risk_category})</div>
             </div>
 
             <button
               onClick={() => setSelectedEvent(null)}
-              className="w-full py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition-colors"
+              className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-lg transition-colors border border-slate-200"
             >
               Close
             </button>

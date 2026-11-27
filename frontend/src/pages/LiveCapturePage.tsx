@@ -94,36 +94,36 @@ export const LiveCapturePage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-lg font-bold text-white flex items-center space-x-2">
-            <Radio className="w-5 h-5 text-red-500 animate-pulse" />
+          <h1 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
+            <Radio className="w-5 h-5 text-red-600 animate-pulse" />
             <span>Live Packet Capture (Scapy Engine)</span>
           </h1>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-500 mt-0.5">
             Collect real-time network frames, extract packet headers, aggregate 5-tuples, and evaluate ML threats
           </p>
         </div>
 
         <div className="flex items-center space-x-2 font-mono text-xs">
-          <span className={`px-2.5 py-1 rounded-full flex items-center space-x-1.5 ${
-            isCapturing ? 'bg-red-500/10 text-red-400 border border-red-500/30' : 'bg-slate-800 text-slate-400'
+          <span className={`px-2.5 py-1 rounded-full flex items-center space-x-1.5 font-semibold ${
+            isCapturing ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-slate-100 text-slate-600'
           }`}>
-            <span className={`w-2 h-2 rounded-full ${isCapturing ? 'bg-red-500 animate-ping' : 'bg-slate-600'}`}></span>
+            <span className={`w-2 h-2 rounded-full ${isCapturing ? 'bg-red-600 animate-ping' : 'bg-slate-400'}`}></span>
             <span>{isCapturing ? 'CAPTURING LIVE' : 'IDLE'}</span>
           </span>
         </div>
       </div>
 
       {/* Control Panel */}
-      <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 grid grid-cols-1 md:grid-cols-4 gap-4 font-mono text-xs">
+      <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-4 gap-4 font-mono text-xs">
         <div>
-          <label className="block text-slate-400 text-[10px] uppercase mb-1">Network Interface</label>
+          <label className="block text-slate-600 font-semibold text-[10px] uppercase mb-1">Network Interface</label>
           <select
             value={selectedIface}
             onChange={(e) => setSelectedIface(e.target.value)}
             disabled={isCapturing}
-            className="w-full p-2 bg-slate-950 border border-slate-800 rounded-lg text-slate-200 outline-none"
+            className="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 outline-none focus:bg-white focus:border-blue-500"
           >
             {interfaces.map((i) => (
               <option key={i.id} value={i.name}>
@@ -134,24 +134,24 @@ export const LiveCapturePage: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-slate-400 text-[10px] uppercase mb-1">Max Packets</label>
+          <label className="block text-slate-600 font-semibold text-[10px] uppercase mb-1">Max Packets</label>
           <input
             type="number"
             value={maxPackets}
             onChange={(e) => setMaxPackets(Number(e.target.value))}
             disabled={isCapturing}
-            className="w-full p-2 bg-slate-950 border border-slate-800 rounded-lg text-slate-200 outline-none"
+            className="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 outline-none focus:bg-white focus:border-blue-500"
           />
         </div>
 
         <div>
-          <label className="block text-slate-400 text-[10px] uppercase mb-1">Timeout (Sec)</label>
+          <label className="block text-slate-600 font-semibold text-[10px] uppercase mb-1">Timeout (Sec)</label>
           <input
             type="number"
             value={timeoutSec}
             onChange={(e) => setTimeoutSec(Number(e.target.value))}
             disabled={isCapturing}
-            className="w-full p-2 bg-slate-950 border border-slate-800 rounded-lg text-slate-200 outline-none"
+            className="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 outline-none focus:bg-white focus:border-blue-500"
           />
         </div>
 
@@ -159,7 +159,7 @@ export const LiveCapturePage: React.FC = () => {
           {!isCapturing ? (
             <button
               onClick={handleStart}
-              className="flex-1 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center justify-center space-x-1.5 transition-colors"
+              className="flex-1 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center justify-center space-x-1.5 transition-colors shadow-sm"
             >
               <Play className="w-4 h-4" />
               <span>Start Capture</span>
@@ -167,7 +167,7 @@ export const LiveCapturePage: React.FC = () => {
           ) : (
             <button
               onClick={handleStop}
-              className="flex-1 py-2 px-3 rounded-lg bg-red-600 hover:bg-red-500 text-white font-semibold flex items-center justify-center space-x-1.5 transition-colors"
+              className="flex-1 py-2 px-3 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold flex items-center justify-center space-x-1.5 transition-colors shadow-sm"
             >
               <Square className="w-4 h-4" />
               <span>Stop & Analyze</span>
@@ -178,25 +178,25 @@ export const LiveCapturePage: React.FC = () => {
 
       {/* Real-time Packet Counter Metrics */}
       <div className="grid grid-cols-3 gap-4 font-mono text-xs">
-        <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-xl">
-          <div className="text-slate-500 text-[10px]">CAPTURED PACKETS</div>
-          <div className="text-2xl font-bold text-cyan-400">{packetCount}</div>
+        <div className="p-4 bg-white border border-slate-200 shadow-sm rounded-xl">
+          <div className="text-slate-400 text-[10px] font-semibold">CAPTURED PACKETS</div>
+          <div className="text-2xl font-bold text-blue-600">{packetCount}</div>
         </div>
-        <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-xl">
-          <div className="text-slate-500 text-[10px]">ELAPSED TIME</div>
-          <div className="text-2xl font-bold text-white">{elapsed.toFixed(1)}s</div>
+        <div className="p-4 bg-white border border-slate-200 shadow-sm rounded-xl">
+          <div className="text-slate-400 text-[10px] font-semibold">ELAPSED TIME</div>
+          <div className="text-2xl font-bold text-slate-900">{elapsed.toFixed(1)}s</div>
         </div>
-        <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-xl">
-          <div className="text-slate-500 text-[10px]">ACTIVE SESSION</div>
-          <div className="text-sm font-bold text-blue-400 truncate mt-1.5">{sessionId || 'N/A'}</div>
+        <div className="p-4 bg-white border border-slate-200 shadow-sm rounded-xl">
+          <div className="text-slate-400 text-[10px] font-semibold">ACTIVE SESSION</div>
+          <div className="text-sm font-bold text-slate-800 truncate mt-1.5">{sessionId || 'N/A'}</div>
         </div>
       </div>
 
       {/* Captured Frames Table */}
-      <div className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden font-mono text-xs">
-        <div className="p-4 border-b border-slate-800 flex justify-between items-center">
-          <span className="font-bold text-white">Captured Packet Frames Stream</span>
-          <button onClick={fetchCapturedPackets} className="text-slate-400 hover:text-white">
+      <div className="bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden font-mono text-xs">
+        <div className="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50/50">
+          <span className="font-bold text-slate-900">Captured Packet Frames Stream</span>
+          <button onClick={fetchCapturedPackets} className="text-slate-400 hover:text-slate-700">
             <RefreshCw className="w-4 h-4" />
           </button>
         </div>
@@ -204,7 +204,7 @@ export const LiveCapturePage: React.FC = () => {
         <div className="overflow-x-auto max-h-96">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-500 text-[10px] uppercase">
+              <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 text-[10px] uppercase">
                 <th className="py-2.5 px-4">#</th>
                 <th className="py-2.5 px-4">Time</th>
                 <th className="py-2.5 px-4">Source</th>
@@ -214,25 +214,25 @@ export const LiveCapturePage: React.FC = () => {
                 <th className="py-2.5 px-4">Info</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/40">
+            <tbody className="divide-y divide-slate-100">
               {capturedPackets.map((pkt) => (
-                <tr key={pkt.id} className="hover:bg-slate-800/30">
-                  <td className="py-2 px-4 text-slate-500">{pkt.packet_index}</td>
-                  <td className="py-2 px-4 text-slate-400">{new Date(pkt.timestamp).toLocaleTimeString()}</td>
-                  <td className="py-2 px-4 text-cyan-400">{pkt.source_ip}:{pkt.source_port}</td>
-                  <td className="py-2 px-4 text-slate-300">{pkt.destination_ip}:{pkt.destination_port}</td>
+                <tr key={pkt.id} className="hover:bg-slate-50">
+                  <td className="py-2 px-4 text-slate-400">{pkt.packet_index}</td>
+                  <td className="py-2 px-4 text-slate-500">{new Date(pkt.timestamp).toLocaleTimeString()}</td>
+                  <td className="py-2 px-4 text-blue-700 font-semibold">{pkt.source_ip}:{pkt.source_port}</td>
+                  <td className="py-2 px-4 text-slate-700">{pkt.destination_ip}:{pkt.destination_port}</td>
                   <td className="py-2 px-4">
-                    <span className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-slate-300">
+                    <span className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">
                       {pkt.protocol}
                     </span>
                   </td>
-                  <td className="py-2 px-4 text-slate-400">{pkt.length} B</td>
-                  <td className="py-2 px-4 text-slate-400 truncate max-w-xs">{pkt.info}</td>
+                  <td className="py-2 px-4 text-slate-500">{pkt.length} B</td>
+                  <td className="py-2 px-4 text-slate-500 truncate max-w-xs">{pkt.info}</td>
                 </tr>
               ))}
               {capturedPackets.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-500">
+                  <td colSpan={7} className="py-8 text-center text-slate-400">
                     No packets captured yet. Select an interface and click 'Start Capture'.
                   </td>
                 </tr>

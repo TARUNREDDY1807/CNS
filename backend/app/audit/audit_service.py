@@ -1,7 +1,7 @@
 import hashlib
 import json
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional, Dict, Any, List
 from sqlalchemy.orm import Session
 from app.models.all_models import AuditLog
@@ -39,8 +39,8 @@ class AuditService:
         last_log = db.query(AuditLog).order_by(AuditLog.id.desc()).first()
         prev_hash = last_log.current_hash if last_log else GENESIS_HASH
 
-        audit_id = f"AUDIT-{datetime.utcnow().strftime('%Y%m%d%H%M%S')}-{uuid.uuid4().hex[:8].upper()}"
-        now = datetime.utcnow()
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        audit_id = f"AUDIT-{now.strftime('%Y%m%d%H%M%S')}-{uuid.uuid4().hex[:8].upper()}"
         timestamp_str = now.isoformat()
 
         # Serialize details
@@ -99,10 +99,11 @@ class AuditService:
                 tampered_records.append(record.audit_id)
 
             # Check 2: recompute current_hash
+            ts = record.timestamp.replace(tzinfo=None) if hasattr(record.timestamp, 'tzinfo') and record.timestamp.tzinfo else record.timestamp
             recomputed = cls._compute_hash(
                 prev_hash=record.prev_hash,
                 audit_id=record.audit_id,
-                timestamp_str=record.timestamp.isoformat(),
+                timestamp_str=ts.isoformat(),
                 user_id=record.user_id,
                 action=record.action,
                 details=record.details
